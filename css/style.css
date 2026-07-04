@@ -97,19 +97,23 @@ html {
 
 body {
   font-family: var(--font-text);
-  /* Cinematic Shinkai sky — deep navy → cobalt → warm peach */
-  background: linear-gradient(180deg,
-    var(--sky-abyss)    0%,
-    var(--sky-midnight) 6%,
-    var(--sky-deep)    14%,
-    var(--sky-mid)     28%,
-    var(--sky-bright)  45%,
-    var(--sky-horizon) 67%,
-    var(--sky-glow)    86%,
-    #fae3c8           95%,
-    #f7d5b0          100%
-  );
-  background-attachment: fixed;
+  /* Shinkai scene background + cinematic color grading overlay */
+  background:
+    /* Gradient overlay — semi-transparent for Shinkai color grading */
+    linear-gradient(180deg,
+      rgba(6,  13, 31, 0.72)    0%,
+      rgba(11, 26, 62, 0.60)    6%,
+      rgba(15, 43,104, 0.48)   14%,
+      rgba(26, 91,196, 0.35)   28%,
+      rgba(54,125,232, 0.22)   45%,
+      rgba(126,184,226, 0.12)  67%,
+      rgba(243,200,157, 0.08)  86%,
+      rgba(250,227,200, 0.06)  95%,
+      rgba(247,213,176, 0.06) 100%
+    ),
+    /* 4K film scene — visible through gradient and glass panels */
+    url('/images/scene-bg.jpg') center 30%/cover no-repeat fixed;
+  background-attachment: fixed, fixed;
   color: var(--text-primary);
   line-height: 1.7;
   min-height: 100vh;
