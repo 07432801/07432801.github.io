@@ -459,7 +459,98 @@
   }
 
   // ============================================================
-  //  7. FILM GRAIN — subtle cinematic texture
+  //  7. SAKURA PETAL — floating cherry blossom (君の名は × 桜)
+  // ============================================================
+  class SakuraPetal {
+    constructor() { this.reset(true); }
+
+    reset(init) {
+      this.x      = rand(-50, width + 50);
+      this.y      = init ? rand(-height * 0.5, height) : -60 - rand(0, 100);
+      this.size   = rand(6, 14);
+      this.alpha  = rand(0.35, 0.7);
+      this.speedY = rand(0.4, 1.2);              // falling speed
+      this.speedX = rand(-0.3, 0.3);             // horizontal drift
+      this.swing  = rand(0.3, 0.8);              // sway amplitude
+      this.swingSpeed = rand(0.008, 0.02);        // sway frequency
+      this.swingOffset = rand(0, Math.PI * 2);
+      this.rotation = rand(0, Math.PI * 2);
+      this.rotSpeed  = rand(-0.02, 0.02);         // spin
+      // Petal color: soft pink to white
+      const r = Math.random();
+      if (r < 0.4)      this.color = [255, 220, 225]; // soft pink
+      else if (r < 0.7) this.color = [255, 235, 238]; // pale pink
+      else if (r < 0.9) this.color = [255, 245, 240]; // warm white
+      else              this.color = [255, 210, 220]; // deeper pink
+    }
+
+    update() {
+      this.y += this.speedY;
+      this.x += this.speedX + Math.sin(time * this.swingSpeed + this.swingOffset) * this.swing;
+      this.rotation += this.rotSpeed;
+
+      // Reset when out of bounds
+      if (this.y > height + 40 || this.x > width + 60 || this.x < -60) {
+        this.x = rand(-30, width + 30);
+        this.y = -40 - rand(0, 80);
+        this.speedY = rand(0.4, 1.2);
+        this.speedX = rand(-0.3, 0.3);
+      }
+    }
+
+    draw(c) {
+      c = c || ctx;
+      const [r, g, b] = this.color;
+      c.save();
+      c.translate(this.x, this.y);
+      c.rotate(this.rotation);
+      c.globalAlpha = this.alpha;
+
+      const s = this.size;
+
+      // Draw petal shape — elongated ellipse with a small notch
+      c.beginPath();
+
+      // Use bezier curves to create a realistic petal
+      // Petal tip pointing up (before rotation)
+      const tipOffset = s * 0.15;
+
+      // Right side
+      c.moveTo(0, -s * 0.6 + tipOffset);
+      c.bezierCurveTo(
+        s * 0.6, -s * 0.3,   // control 1
+        s * 0.5,  s * 0.2,   // control 2
+        s * 0.1,  s * 0.55   // end
+      );
+      // Left side
+      c.bezierCurveTo(
+        -s * 0.5,  s * 0.2,  // control 1
+        -s * 0.6, -s * 0.3,  // control 2
+        0, -s * 0.6 + tipOffset  // back to top
+      );
+
+      // Gradient fill for subtle depth
+      const grad = c.createRadialGradient(0, 0, 0, 0, 0, s);
+      grad.addColorStop(0, `rgba(${Math.min(255,r+20)}, ${Math.min(255,g+15)}, ${Math.min(255,b+15)}, 0.9)`);
+      grad.addColorStop(0.6, `rgba(${r}, ${g}, ${b}, 0.7)`);
+      grad.addColorStop(1, `rgba(${Math.max(0,r-30)}, ${Math.max(0,g-20)}, ${Math.max(0,b-20)}, 0.3)`);
+      c.fillStyle = grad;
+      c.fill();
+
+      // Subtle center line / vein
+      c.strokeStyle = `rgba(${r-20}, ${g-20}, ${b-20}, 0.15)`;
+      c.lineWidth = 0.5;
+      c.beginPath();
+      c.moveTo(0, -s * 0.5);
+      c.lineTo(0, s * 0.3);
+      c.stroke();
+
+      c.restore();
+    }
+  }
+
+  // ============================================================
+  //  8. FILM GRAIN — subtle cinematic texture
   // ============================================================
   class FilmGrain {
     constructor() {
@@ -522,6 +613,187 @@
     requestAnimationFrame(animate);
   }
   animate();
+
+  // ============================================================
+  //  SAKURA OVERLAY — full-screen falling petals (above content)
+  // ============================================================
+  const sakuraCanvas = document.getElementById('sakura-overlay');
+  if (sakuraCanvas) {
+    const sctx = sakuraCanvas.getContext('2d');
+
+    function resizeSakura() {
+      sakuraCanvas.width  = window.innerWidth;
+      sakuraCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeSakura);
+    resizeSakura();
+
+    const petalCount = Math.min(30, Math.max(15, Math.floor(window.innerWidth / 70)));
+    const sakuraPetals = Array.from({ length: petalCount }, () => new SakuraPetal());
+
+    function animateSakura() {
+      sctx.clearRect(0, 0, sakuraCanvas.width, sakuraCanvas.height);
+
+      for (const p of sakuraPetals) {
+        p.update();
+        p.draw(sctx);
+      }
+
+      requestAnimationFrame(animateSakura);
+    }
+    animateSakura();
+  }
+
+  // ============================================================
+  //  DAY/NIGHT THEME — Beijing time (UTC+8) auto-switching
+  // ============================================================
+  const SCENE_DAY   = '/images/scene-day.jpg';
+  const SCENE_DUSK  = '/images/scene-bg.jpg';
+  const SCENE_NIGHT = '/images/scene-bg-alt.jpg';
+
+  const themes = [
+    // [startHour, label, sceneImg, gradient stops...]
+    // Dawn   5:00-7:29  — pink/warm
+    { start: 5, end: 7.5, label: 'dawn',
+      img: SCENE_DUSK,
+      grad: [
+        [6,13,31,0.70], [11,26,62,0.55], [15,43,104,0.42],
+        [60,100,180,0.30], [140,170,210,0.18], [200,190,180,0.10],
+        [243,200,157,0.08], [250,227,200,0.06], [247,213,176,0.06]
+      ] },
+    // Morning 7:30-10:59 — bright blue
+    { start: 7.5, end: 11, label: 'morning',
+      img: SCENE_DAY,
+      grad: [
+        [6,13,31,0.55], [11,26,62,0.40], [15,43,104,0.28],
+        [26,91,196,0.18], [54,125,232,0.10], [126,184,226,0.05],
+        [200,210,220,0.03], [220,225,230,0.02], [230,230,230,0.02]
+      ] },
+    // Midday 11:00-13:59 — strong blue
+    { start: 11, end: 14, label: 'midday',
+      img: SCENE_DAY,
+      grad: [
+        [6,13,31,0.60], [11,26,62,0.45], [15,43,104,0.32],
+        [26,91,196,0.22], [54,125,232,0.14], [126,184,226,0.08],
+        [180,200,220,0.05], [220,225,230,0.04], [235,235,235,0.04]
+      ] },
+    // Afternoon 14:00-16:59 — warm blue
+    { start: 14, end: 17, label: 'afternoon',
+      img: SCENE_DUSK,
+      grad: [
+        [6,13,31,0.65], [11,26,62,0.50], [15,43,104,0.38],
+        [26,91,196,0.28], [54,125,232,0.18], [100,160,210,0.10],
+        [220,200,170,0.07], [240,220,200,0.05], [245,230,210,0.05]
+      ] },
+    // Sunset 17:00-18:29 — golden/purple
+    { start: 17, end: 18.5, label: 'sunset',
+      img: SCENE_DUSK,
+      grad: [
+        [6,13,31,0.72], [11,26,62,0.60], [15,43,104,0.48],
+        [26,91,196,0.35], [54,125,232,0.22], [126,184,226,0.12],
+        [243,200,157,0.08], [250,227,200,0.06], [247,213,176,0.06]
+      ] },
+    // Dusk 18:30-20:29 — purple/dark
+    { start: 18.5, end: 20.5, label: 'dusk',
+      img: SCENE_NIGHT,
+      grad: [
+        [3,8,20,0.80], [6,18,48,0.70], [10,35,85,0.55],
+        [40,70,140,0.40], [80,110,180,0.25], [120,140,190,0.15],
+        [160,155,170,0.10], [180,170,180,0.08], [190,180,185,0.07]
+      ] },
+    // Night 20:30-4:59 — dark/moody
+    { start: 20.5, end: 25, label: 'night',
+      img: SCENE_NIGHT,
+      grad: [
+        [2,5,15,0.90], [3,10,30,0.85], [5,18,55,0.72],
+        [8,30,80,0.55], [30,55,110,0.38], [60,80,130,0.22],
+        [90,100,140,0.14], [110,115,150,0.10], [130,130,160,0.08]
+      ] }
+  ];
+
+  function getBeijingHour() {
+    const now = new Date();
+    // UTC+8 offset
+    const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    const bj = new Date(utc + 8 * 3600000);
+    return bj.getHours() + bj.getMinutes() / 60;
+  }
+
+  function getCurrentTheme(hour) {
+    // Night wraps around (20:30 → 4:59)
+    if (hour >= themes[6].start || hour < themes[0].start) return themes[6];
+    for (let i = 0; i < themes.length - 1; i++) {
+      if (hour >= themes[i].start && hour < themes[i].end) return themes[i];
+    }
+    return themes[3]; // fallback: afternoon
+  }
+
+  function buildGradientCSS(theme) {
+    const stops = theme.grad;
+    const pcts = [0, 6, 14, 28, 45, 67, 80, 90, 100];
+    const parts = stops.map((c, i) =>
+      `rgba(${c[0]},${c[1]},${c[2]},${c[3]}) ${pcts[i]}%`
+    );
+    return `linear-gradient(180deg, ${parts.join(', ')}) fixed`;
+  }
+
+  function applySceneTheme(theme, animate) {
+    // Update body gradient (instant — image crossfade masks the cut)
+    document.body.style.background = buildGradientCSS(theme);
+
+    // Crossfade scene image via dual-layer
+    const active   = document.getElementById('scene-bg');
+    const inactive = document.getElementById('scene-bg-fade');
+    if (!active || !inactive) return;
+
+    // Set the new image on the inactive layer and crossfade
+    inactive.style.backgroundImage = `url(${theme.img})`;
+    if (animate) {
+      active.classList.remove('active');
+      inactive.classList.add('active');
+    } else {
+      // Initial load — no fade, just show instantly
+      active.style.backgroundImage = `url(${theme.img})`;
+      active.classList.add('active');
+      inactive.style.backgroundImage = `url(${theme.img})`;
+    }
+  }
+
+  function initDayNightCycle() {
+    const hour = getBeijingHour();
+    const theme = getCurrentTheme(hour);
+
+    // Set both layers to the same image on init (no crossfade)
+    const active = document.getElementById('scene-bg');
+    const fade   = document.getElementById('scene-bg-fade');
+    if (active && fade) {
+      active.style.backgroundImage = `url(${theme.img})`;
+      fade.style.backgroundImage   = `url(${theme.img})`;
+    }
+    applySceneTheme(theme, false);
+
+    // Log current theme
+    console.log(`🌏 BJT: ${String(Math.floor(hour)).padStart(2,'0')}:${String(Math.round((hour%1)*60)).padStart(2,'0')} → ${theme.label}`);
+
+    // Re-check every 10 minutes
+    let lastLabel = theme.label;
+    setInterval(() => {
+      const newHour = getBeijingHour();
+      const newTheme = getCurrentTheme(newHour);
+      if (newTheme.label !== lastLabel) {
+        lastLabel = newTheme.label;
+        applySceneTheme(newTheme, true);
+        console.log(`🌓 BJT: ${String(Math.floor(newHour)).padStart(2,'0')}:${String(Math.round((newHour%1)*60)).padStart(2,'0')} → ${newTheme.label}`);
+      }
+    }, 600000);
+  }
+
+  // Wait for body to be ready
+  if (document.body) {
+    initDayNightCycle();
+  } else {
+    document.addEventListener('DOMContentLoaded', initDayNightCycle);
+  }
 
   // ============================================================
   //  WECHAT QR CODE POPUP
@@ -611,6 +883,91 @@
         bars[1].style.opacity = '1';
         bars[2].style.transform = 'none';
       });
+    });
+  }
+
+  // ============================================================
+  //  MUSIC PLAYER — RADWIMPS スパークル
+  // ============================================================
+  const audio    = document.getElementById('bgm-audio');
+  const toggleBtn = document.getElementById('music-toggle');
+  const playBtn  = document.getElementById('music-play-btn');
+  const progress = document.getElementById('music-progress');
+  const volume   = document.getElementById('music-volume');
+  const curTime  = document.getElementById('music-current');
+  const durTime  = document.getElementById('music-duration');
+
+  if (audio && toggleBtn && playBtn) {
+    let isPlaying = false;
+    let userInteracted = false;
+
+    function formatTime(s) {
+      if (!s || isNaN(s)) return '0:00';
+      const m = Math.floor(s / 60);
+      const sec = Math.floor(s % 60);
+      return m + ':' + String(sec).padStart(2, '0');
+    }
+
+    function updateUI() {
+      toggleBtn.classList.toggle('playing', isPlaying);
+      playBtn.textContent = isPlaying ? '⏸' : '▶';
+      if (progress && audio.duration) {
+        progress.value = (audio.currentTime / audio.duration) * 100;
+      }
+      if (curTime) curTime.textContent = formatTime(audio.currentTime);
+      if (durTime) durTime.textContent = formatTime(audio.duration);
+    }
+
+    function togglePlay() {
+      userInteracted = true;
+      if (isPlaying) {
+        audio.pause();
+      } else {
+        audio.play().catch(function(e) {
+          console.log('⚠️ Audio blocked:', e.message);
+        });
+      }
+      isPlaying = !isPlaying;
+      updateUI();
+    }
+
+    toggleBtn.addEventListener('click', togglePlay);
+    playBtn.addEventListener('click', function(e) { e.stopPropagation(); togglePlay(); });
+
+    if (progress) {
+      progress.addEventListener('input', function() {
+        if (audio.duration) {
+          audio.currentTime = (this.value / 100) * audio.duration;
+        }
+      });
+    }
+
+    if (volume) {
+      volume.addEventListener('input', function() {
+        audio.volume = this.value / 100;
+        var volBtn = document.getElementById('music-vol-btn');
+        if (volBtn) {
+          volBtn.textContent = this.value == 0 ? '🔇' : this.value < 50 ? '🔉' : '🔊';
+        }
+      });
+    }
+
+    audio.addEventListener('loadedmetadata', updateUI);
+    audio.addEventListener('timeupdate', updateUI);
+    audio.addEventListener('ended', function() { isPlaying = false; updateUI(); });
+
+    // First click to load audio (bypass autoplay restriction)
+    document.addEventListener('click', function firstClick() {
+      if (!userInteracted && audio) audio.load();
+      document.removeEventListener('click', firstClick);
+    }, { once: true });
+
+    // Keyboard: press M to toggle
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tag = e.target.tagName;
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') togglePlay();
+      }
     });
   }
 })();

@@ -32,8 +32,14 @@
 
 </head>
 <body>
+  <!-- Dual-layer scene background (crossfade support) -->
+  <div id="scene-bg" class="scene-bg active"></div>
+  <div id="scene-bg-fade" class="scene-bg"></div>
+
   <!-- Canvas for particle effects -->
   <canvas id="starry-sky"></canvas>
+  <!-- Canvas for floating sakura petals (above all content) -->
+  <canvas id="sakura-overlay"></canvas>
 
   <div id="container">
     <header id="header" class="site-header">
@@ -438,5 +444,33 @@
   </nav>
 
   <script src="/js/main.js"></script>
+
+  <!-- Floating Music Player — RADWIMPS スパークル -->
+  <div id="music-player" class="music-player">
+    <audio id="bgm-audio" loop preload="metadata">
+      <source src="/music/sparkle.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle" class="music-toggle" aria-label="Toggle Music">
+      <span class="music-toggle-icon">♪</span>
+    </button>
+    <div class="music-panel">
+      <div class="music-info">
+        <span class="music-track">スパークル</span>
+        <span class="music-artist">RADWIMPS</span>
+      </div>
+      <div class="music-controls">
+        <button id="music-play-btn" class="music-btn" aria-label="Play/Pause">▶</button>
+        <div class="music-progress-wrap">
+          <input type="range" id="music-progress" class="music-progress" min="0" max="100" value="0">
+          <div class="music-time">
+            <span id="music-current">0:00</span>
+            <span id="music-duration">0:00</span>
+          </div>
+        </div>
+        <button id="music-vol-btn" class="music-btn" aria-label="Volume">🔊</button>
+        <input type="range" id="music-volume" class="music-volume" min="0" max="100" value="30">
+      </div>
+    </div>
+  </div>
 </body>
 </html>
