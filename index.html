@@ -126,6 +126,63 @@
     <div class="post-meta">
       <span class="post-date">
         <img src="/images/comet-icon.svg" alt="" class="comet-icon-svg" aria-hidden="true">
+        <time datetime="2026-07-21T10:00:00+08:00" itemprop="datePublished">
+          2026-07-21
+        </time>
+      </span>
+    </div>
+
+    <div class="post-card-inner">
+      <header class="post-header">
+        <h2 class="post-title" itemprop="name headline">
+          <a href="/2026/07/21/mimo-tts-blog/" class="post-title-link">
+            我写了一个语音合成工具，从桌面搬到浏览器只用了两小时
+          </a>
+        </h2>
+      </header>
+
+      <div class="post-excerpt" itemprop="description">
+        <h2 id="起因"><a href="#起因" class="headerlink" title="起因"></a>起因</h2><p>前段时间需要给一些短视频配 AI 旁白，试了一圈 TTS 工具，要么音色不够自然，要么价格劝退。后来发现小米有个叫 <strong>MiMo TTS V2.5</strong> 的 API，音色质量出乎意料地好——11 种中英文音色，支持情感控制、方言、甚至唱歌模式。而且它是 OpenAI 协议兼容的，用起来几乎没有学习成本。</p>
+<p>于是花了一个周末，用 PySide6 写了个桌面客户端。</p>
+<p>本来只是自用，结果发现这工具对朋友也挺有用。但让人家装 Python、装依赖、跑脚本……门槛还是高了点。所以我又花了一个晚上，把它搬到了浏览器里，托管在 GitHub Pages 上，打开网页就能用。</p>
+<p>这篇文章记录一下这个项目的设计思路和技术实现。</p>
+      </div>
+
+      <footer class="post-card-footer">
+        
+        <div class="post-tags">
+          
+          <a href="/tags/TTS/" class="tag-pill">
+            #TTS
+          </a>
+          
+          <a href="/tags/Python/" class="tag-pill">
+            #Python
+          </a>
+          
+          <a href="/tags/GitHub-Pages/" class="tag-pill">
+            #GitHub Pages
+          </a>
+          
+          <a href="/tags/Open-Source/" class="tag-pill">
+            #Open Source
+          </a>
+          
+        </div>
+        
+
+        <a href="/2026/07/21/mimo-tts-blog/" class="read-more">
+          阅读更多 <span class="read-arrow">→</span>
+        </a>
+      </footer>
+    </div>
+  </article>
+  
+  <article class="post-card" itemscope itemtype="https://schema.org/BlogPosting">
+    <!-- Comet date indicator -->
+    <div class="post-meta">
+      <span class="post-date">
+        <img src="/images/comet-icon.svg" alt="" class="comet-icon-svg" aria-hidden="true">
         <time datetime="2026-07-02T16:24:58+08:00" itemprop="datePublished">
           2026-07-02
         </time>
@@ -287,6 +344,14 @@
           
           <li class="recent-post-item">
             <span class="rp-bullet">✦</span>
+            <a href="/2026/07/21/mimo-tts-blog/" class="recent-post-link">
+              我写了一个语音合成工具，从桌面搬到浏览器只用了两小时
+            </a>
+            <time class="recent-post-date">07-21</time>
+          </li>
+          
+          <li class="recent-post-item">
+            <span class="rp-bullet">✦</span>
             <a href="/2026/07/02/hermes%E7%9A%84%E9%83%A8%E7%BD%B2/" class="recent-post-link">
               hermes的部署
             </a>
@@ -359,6 +424,14 @@
           <a href="/tags/%E9%BB%84%E6%98%8F/" class="tag-pill">黄昏</a>
           
           <a href="/tags/%E5%8A%A8%E6%BC%AB/" class="tag-pill">动漫</a>
+          
+          <a href="/tags/TTS/" class="tag-pill">TTS</a>
+          
+          <a href="/tags/Python/" class="tag-pill">Python</a>
+          
+          <a href="/tags/GitHub-Pages/" class="tag-pill">GitHub Pages</a>
+          
+          <a href="/tags/Open-Source/" class="tag-pill">Open Source</a>
           
         </div>
       </div>
@@ -445,30 +518,17 @@
 
   <script src="/js/main.js"></script>
 
-  <!-- Floating Music Player — RADWIMPS スパークル -->
+  <!-- Floating Music Button — toggle for NetEase embed -->
   <div id="music-player" class="music-player">
-    <audio id="bgm-audio" loop preload="metadata">
-      <source src="/music/sparkle.mp3" type="audio/mpeg">
-    </audio>
     <button id="music-toggle" class="music-toggle" aria-label="Toggle Music">
       <span class="music-toggle-icon">♪</span>
     </button>
-    <div class="music-panel">
-      <div class="music-info">
-        <span class="music-track">スパークル</span>
-        <span class="music-artist">RADWIMPS</span>
-      </div>
-      <div class="music-controls">
-        <button id="music-play-btn" class="music-btn" aria-label="Play/Pause">▶</button>
-        <div class="music-progress-wrap">
-          <input type="range" id="music-progress" class="music-progress" min="0" max="100" value="0">
-          <div class="music-time">
-            <span id="music-current">0:00</span>
-            <span id="music-duration">0:00</span>
-          </div>
-        </div>
-        <button id="music-vol-btn" class="music-btn" aria-label="Volume">🔊</button>
-        <input type="range" id="music-volume" class="music-volume" min="0" max="100" value="30">
+    <!-- NetEase Cloud Music embed player (uses your login session) -->
+    <div id="netease-embed" class="netease-embed">
+      <div class="netease-embed-inner">
+        <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+          src="//music.163.com/outchain/player?type=2&id=426881503&auto=0&height=90">
+        </iframe>
       </div>
     </div>
   </div>

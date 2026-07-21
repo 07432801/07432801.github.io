@@ -1400,7 +1400,7 @@ body::before {
 }
 
 /* ============================================================
-   Floating Music Player — Apple Music–style mini player
+   Floating Music Button — NetEase Cloud Music embed
    ============================================================ */
 .music-player {
   position: fixed;
@@ -1408,12 +1408,13 @@ body::before {
   right: 28px;
   z-index: 10000;
   display: flex;
-  align-items: center;
-  gap: 0;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
   font-family: var(--font-display);
 }
 
-/* Toggle button (pill) */
+/* Toggle button (Apple-style pill) */
 .music-toggle {
   width: 48px;
   height: 48px;
@@ -1443,19 +1444,18 @@ body::before {
     0 0 0 0.5px rgba(255, 255, 255, 0.3);
   transform: scale(1.05);
 }
-.music-toggle.playing {
-  background: rgba(255, 255, 255, 0.5);
+.music-toggle.active {
+  background: rgba(175, 82, 222, 0.2);
   box-shadow:
     0 4px 24px rgba(175, 82, 222, 0.2),
     0 0 0 0.5px rgba(175, 82, 222, 0.2);
 }
 
-/* Toggle icon spin animation */
 .music-toggle-icon {
   display: inline-block;
   transition: transform 0.5s ease;
 }
-.music-toggle.playing .music-toggle-icon {
+.music-toggle.active .music-toggle-icon {
   animation: musicNoteSpin 3s linear infinite;
 }
 @keyframes musicNoteSpin {
@@ -1465,146 +1465,38 @@ body::before {
   100% { transform: rotate(0deg) scale(1); }
 }
 
-/* Expandable panel */
-.music-panel {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 0 8px 0 0;
-  margin-left: -48px;
-  height: 48px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.30);
+/* NetEase embed panel (hidden by default) */
+.netease-embed {
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  pointer-events: none;
+  transform-origin: bottom right;
+}
+.netease-embed.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.netease-embed-inner {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.35);
   backdrop-filter: blur(24px) saturate(1.5);
   -webkit-backdrop-filter: blur(24px) saturate(1.5);
   border: 0.5px solid rgba(255, 255, 255, 0.2);
   box-shadow:
-    0 4px 20px rgba(0, 0, 0, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.08),
     0 0 0 0.5px rgba(255, 255, 255, 0.15);
-  max-width: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  transform-origin: right center;
-  pointer-events: none;
 }
-.music-player:hover .music-panel,
-.music-panel.active {
-  max-width: 420px;
-  opacity: 1;
-  padding: 0 16px 0 56px;
-  pointer-events: auto;
+.netease-embed-inner iframe {
+  display: block;
+  width: 280px;
+  height: 90px;
 }
 
-.music-info {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.2;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.music-track {
-  font-size: 0.82rem;
-  font-weight: 650;
-  color: var(--text-primary);
-  letter-spacing: 0.02em;
-}
-.music-artist {
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--text-tertiary);
-}
-
-.music-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.music-btn {
-  background: none;
-  border: none;
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 6px;
-  transition: all var(--duration-fast) var(--ease-out);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-}
-.music-btn:hover {
-  color: var(--accent-blue);
-  background: rgba(0, 122, 255, 0.06);
-}
-
-.music-progress-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  min-width: 80px;
-}
-
-/* Custom range input — Apple-style */
-.music-progress,
-.music-volume {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 3px;
-  border-radius: 1.5px;
-  background: rgba(0, 0, 0, 0.08);
-  outline: none;
-  cursor: pointer;
-  transition: height 0.15s ease;
-}
-.music-progress::-webkit-slider-thumb,
-.music-volume::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  border: 1.5px solid #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-  transition: transform 0.15s ease;
-}
-.music-progress::-webkit-slider-thumb:hover,
-.music-volume::-webkit-slider-thumb:hover {
-  transform: scale(1.2);
-}
-.music-progress::-moz-range-thumb,
-.music-volume::-moz-range-thumb {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  border: 1.5px solid #fff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-}
-
-.music-progress {
-  width: 100%;
-}
-.music-volume {
-  width: 50px;
-}
-
-.music-time {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  font-size: 0.62rem;
-  color: var(--text-tertiary);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Mobile: smaller player */
+/* Mobile: smaller */
 @media (max-width: 640px) {
   .music-player {
     bottom: 16px;
@@ -1615,14 +1507,9 @@ body::before {
     height: 42px;
     font-size: 1.1rem;
   }
-  .music-panel {
-    height: 42px;
-    margin-left: -42px;
-  }
-  .music-player:hover .music-panel,
-  .music-panel.active {
-    max-width: 300px;
-    padding: 0 12px 0 50px;
+  .netease-embed-inner iframe {
+    width: 240px;
+    height: 90px;
   }
 }
 

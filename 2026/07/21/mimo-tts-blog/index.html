@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<title>
+  
+    我写了一个语音合成工具，从桌面搬到浏览器只用了两小时 — 黄昏记忆
+  
+</title>
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="我写了一个语音合成工具，从桌面搬到浏览器只用了两小时">
+<meta property="og:url" content="https://07432801.github.io/2026/07/21/mimo-tts-blog/">
+<meta property="og:site_name" content="黄昏记忆">
+<meta property="og:locale" content="zh-CN">
+
+<meta property="article:author" content="泷">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- RSS -->
+
+
+<!-- Favicon -->
+<link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="/images/comet-icon.svg">
+
+<!-- Theme Stylesheet -->
+<link rel="stylesheet" href="/css/style.css">
+
+<meta name="generator" content="Hexo">
+
+</head>
+<body>
+  <!-- Dual-layer scene background (crossfade support) -->
+  <div id="scene-bg" class="scene-bg active"></div>
+  <div id="scene-bg-fade" class="scene-bg"></div>
+
+  <!-- Canvas for particle effects -->
+  <canvas id="starry-sky"></canvas>
+  <!-- Canvas for floating sakura petals (above all content) -->
+  <canvas id="sakura-overlay"></canvas>
+
+  <div id="container">
+    <header id="header" class="site-header">
+  <div class="header-inner">
+    <!-- Logo / Site Title -->
+    <div class="site-brand">
+      <h1 id="logo" class="site-title">
+        <a href="/">
+          <span class="title-text">黄昏记忆</span>
+          <span class="title-comet">
+            <img src="/images/comet-icon.svg" alt="" class="comet-icon-svg" aria-hidden="true">
+          </span>
+        </a>
+      </h1>
+      
+      <p class="site-subtitle">你的名字 — 新海诚风格博客</p>
+      
+    </div>
+
+    <!-- Red Thread Divider -->
+    <div class="musubi-divider">
+      <svg viewBox="0 0 200 20" class="musubi-svg">
+        <path class="musubi-path" d="M0,10 Q15,5 30,10 Q45,15 60,10 Q75,5 90,10 Q105,15 120,10 Q135,5 150,10 Q165,15 180,10 Q195,5 200,10" fill="none" stroke="url(#threadGradient)" stroke-width="1.5"/>
+        <defs>
+          <linearGradient id="threadGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#c0392b;stop-opacity:0.3"/>
+            <stop offset="50%" style="stop-color:#e74c3c;stop-opacity:0.8"/>
+            <stop offset="100%" style="stop-color:#c0392b;stop-opacity:0.3"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav id="main-nav" class="main-nav">
+      
+        <a class="nav-link" href="/">
+          首页
+        </a>
+      
+        <a class="nav-link" href="/archives">
+          归档
+        </a>
+      
+        <a class="nav-link" href="/about">
+          关于
+        </a>
+      
+    </nav>
+
+    <!-- Mobile Nav Toggle -->
+    <button id="mobile-nav-toggle" class="mobile-nav-toggle" aria-label="Menu">
+      <span class="toggle-bar"></span>
+      <span class="toggle-bar"></span>
+      <span class="toggle-bar"></span>
+    </button>
+  </div>
+</header>
+
+
+    <main id="main-content">
+      <div class="content-inner">
+        <div class="content-primary">
+          <article id="post-cmrugp8bh000404tkfhglayxp" class="post-full" itemscope itemtype="https://schema.org/BlogPosting">
+  <!-- Post Header -->
+  <header class="post-full-header">
+    <h1 class="post-full-title" itemprop="name headline">
+      我写了一个语音合成工具，从桌面搬到浏览器只用了两小时
+    </h1>
+
+    <div class="post-full-meta">
+      <span class="post-date">
+        <span class="comet-icon">☄</span>
+        <time datetime="2026-07-21T10:00:00+08:00" itemprop="datePublished">
+          2026-07-21
+        </time>
+      </span>
+
+      
+    </div>
+
+    
+    <div class="post-full-tags">
+      
+      <a href="/tags/TTS/" class="tag-pill">TTS</a>
+      
+      <a href="/tags/Python/" class="tag-pill">Python</a>
+      
+      <a href="/tags/GitHub-Pages/" class="tag-pill">GitHub Pages</a>
+      
+      <a href="/tags/Open-Source/" class="tag-pill">Open Source</a>
+      
+    </div>
+    
+  </header>
+
+  <!-- Red Thread Divider -->
+  <div class="musubi-divider">
+    <svg viewBox="0 0 200 20" class="musubi-svg">
+      <path d="M0,10 Q15,5 30,10 Q45,15 60,10 Q75,5 90,10 Q105,15 120,10 Q135,5 150,10 Q165,15 180,10 Q195,5 200,10" fill="none" stroke="url(#threadGradient2)" stroke-width="1.5"/>
+      <defs>
+        <linearGradient id="threadGradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#c0392b;stop-opacity:0.2"/>
+          <stop offset="50%" style="stop-color:#e74c3c;stop-opacity:0.9"/>
+          <stop offset="100%" style="stop-color:#c0392b;stop-opacity:0.2"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Post Content -->
+  <div class="post-full-content e-content" itemprop="articleBody">
+    <h2 id="起因"><a href="#起因" class="headerlink" title="起因"></a>起因</h2><p>前段时间需要给一些短视频配 AI 旁白，试了一圈 TTS 工具，要么音色不够自然，要么价格劝退。后来发现小米有个叫 <strong>MiMo TTS V2.5</strong> 的 API，音色质量出乎意料地好——11 种中英文音色，支持情感控制、方言、甚至唱歌模式。而且它是 OpenAI 协议兼容的，用起来几乎没有学习成本。</p>
+<p>于是花了一个周末，用 PySide6 写了个桌面客户端。</p>
+<p>本来只是自用，结果发现这工具对朋友也挺有用。但让人家装 Python、装依赖、跑脚本……门槛还是高了点。所以我又花了一个晚上，把它搬到了浏览器里，托管在 GitHub Pages 上，打开网页就能用。</p>
+<p>这篇文章记录一下这个项目的设计思路和技术实现。</p>
+<span id="more"></span>
+
+<h2 id="桌面版：PySide6-OpenAI-SDK"><a href="#桌面版：PySide6-OpenAI-SDK" class="headerlink" title="桌面版：PySide6 + OpenAI SDK"></a>桌面版：PySide6 + OpenAI SDK</h2><p>桌面版选 PySide6 是因为 Qt 在 macOS 和 Windows 上表现都很稳定，而且我之前有一些 PyQt 的经验。</p>
+<h3 id="架构设计"><a href="#架构设计" class="headerlink" title="架构设计"></a>架构设计</h3><p>项目结构很清晰，核心就三层：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">mimo-tts-app/</span><br><span class="line">├── main.py                 # 应用入口</span><br><span class="line">├── app/</span><br><span class="line">│   ├── core/</span><br><span class="line">│   │   ├── config.py       # 配置持久化（API Key 存在 ~/.mimo-tts/config.json）</span><br><span class="line">│   │   ├── api_client.py   # MiMo API 的 Python 封装</span><br><span class="line">│   │   └── audio_manager.py</span><br><span class="line">│   └── ui/</span><br><span class="line">│       ├── tts_panel.py     # 预置音色合成面板</span><br><span class="line">│       ├── design_panel.py  # 音色设计面板</span><br><span class="line">│       ├── clone_panel.py   # 语音克隆面板</span><br><span class="line">│       └── ...</span><br></pre></td></tr></table></figure>
+
+<p>核心的 API 调用代码其实很简洁——因为 MiMo 兼容 OpenAI 的 Chat Completions 接口，所以直接用 <code>openai</code> Python 包就行：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">resp = client.chat.completions.create(</span><br><span class="line">    model=<span class="string">&quot;mimo-v2.5-tts&quot;</span>,</span><br><span class="line">    modalities=[<span class="string">&quot;text&quot;</span>, <span class="string">&quot;audio&quot;</span>],</span><br><span class="line">    audio=&#123;<span class="string">&quot;format&quot;</span>: <span class="string">&quot;wav&quot;</span>, <span class="string">&quot;voice&quot;</span>: <span class="string">&quot;冰糖&quot;</span>&#125;,</span><br><span class="line">    messages=[</span><br><span class="line">        &#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;assistant&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;你好，欢迎使用 MiMo TTS 语音合成。&quot;</span>&#125;</span><br><span class="line">    ],</span><br><span class="line">)</span><br><span class="line"><span class="comment"># 音频数据在 resp.choices[0].message.audio.data 里，base64 编码</span></span><br></pre></td></tr></table></figure>
+
+<p>三种模式（预置音色合成 &#x2F; 音色设计 &#x2F; 语音克隆）的区别只是 <code>model</code> 参数和 <code>messages</code> 结构略有不同。音色设计需要在 user message 中放音色描述，语音克隆则需要把参考音频文件以 Data URL 的形式传给 <code>audio.voice</code>。</p>
+<h3 id="情感标签和方言"><a href="#情感标签和方言" class="headerlink" title="情感标签和方言"></a>情感标签和方言</h3><p>这是我觉得最有意思的功能之一。你可以在文本中嵌入标签来控制朗读风格：</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>标签</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>情感</td>
+<td>(开心)、(悲伤)、(生气)、(温柔)</td>
+</tr>
+<tr>
+<td>方言</td>
+<td>(东北话)、(粤语)、(四川话)</td>
+</tr>
+<tr>
+<td>语速</td>
+<td>(语速加快)、(语速减慢)</td>
+</tr>
+<tr>
+<td>特殊</td>
+<td>(唱歌)、(耳语)</td>
+</tr>
+<tr>
+<td>拟音</td>
+<td>[audio:深呼吸]、[audio:叹气]</td>
+</tr>
+</tbody></table>
+<p>组合起来效果很生动，比如 <code>(开心 语速加快)今天天气真好</code> 会生成一个欢快而语速偏快的朗读。</p>
+<h3 id="配置持久化"><a href="#配置持久化" class="headerlink" title="配置持久化"></a>配置持久化</h3><p>API Key 存在 <code>~/.mimo-tts/config.json</code> 里，不会硬编码在代码中，所以放心把源码推到 GitHub 上。</p>
+<h2 id="Web-版：从桌面到浏览器"><a href="#Web-版：从桌面到浏览器" class="headerlink" title="Web 版：从桌面到浏览器"></a>Web 版：从桌面到浏览器</h2><p>桌面版做好后，我给朋友演示了一下。对方说”不错，但我不想装 Python”。</p>
+<p>想了想确实如此——这个工具的核心价值在 API 调用本身，GUI 只是锦上添花。既然 MiMo 的 API 是 HTTP 接口，浏览器完全可以直连。</p>
+<p>于是我把整个 UI 重写为<strong>单页 HTML 应用</strong>，用纯 JavaScript 调用 MiMo API，部署到 GitHub Pages。</p>
+<h3 id="架构对比"><a href="#架构对比" class="headerlink" title="架构对比"></a>架构对比</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">桌面版：</span><br><span class="line">  PySide6 界面 → Python API 封装 → MiMo API</span><br><span class="line"></span><br><span class="line">Web 版：</span><br><span class="line">  浏览器界面 → fetch() → MiMo API</span><br></pre></td></tr></table></figure>
+
+<p>Web 版去掉了中间层，用户的浏览器直接调用 MiMo API。<strong>用户自行提供 API Key</strong>，Key 存在浏览器的 localStorage 里，不会上传到任何第三方服务器。</p>
+<h3 id="关键技术细节"><a href="#关键技术细节" class="headerlink" title="关键技术细节"></a>关键技术细节</h3><p><strong>1. API 调用</strong></p>
+<p>直接用浏览器的 <code>fetch()</code>：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> resp = <span class="keyword">await</span> <span class="title function_">fetch</span>(<span class="string">&#x27;https://api.xiaomimimo.com/v1/chat/completions&#x27;</span>, &#123;</span><br><span class="line">  <span class="attr">method</span>: <span class="string">&#x27;POST&#x27;</span>,</span><br><span class="line">  <span class="attr">headers</span>: &#123;</span><br><span class="line">    <span class="string">&#x27;Content-Type&#x27;</span>: <span class="string">&#x27;application/json&#x27;</span>,</span><br><span class="line">    <span class="string">&#x27;Authorization&#x27;</span>: <span class="string">&#x27;Bearer &#x27;</span> + apiKey</span><br><span class="line">  &#125;,</span><br><span class="line">  <span class="attr">body</span>: <span class="title class_">JSON</span>.<span class="title function_">stringify</span>(&#123;</span><br><span class="line">    <span class="attr">model</span>: <span class="string">&#x27;mimo-v2.5-tts&#x27;</span>,</span><br><span class="line">    <span class="attr">modalities</span>: [<span class="string">&#x27;text&#x27;</span>, <span class="string">&#x27;audio&#x27;</span>],</span><br><span class="line">    <span class="attr">audio</span>: &#123; <span class="attr">format</span>: <span class="string">&#x27;wav&#x27;</span>, <span class="attr">voice</span>: <span class="string">&#x27;冰糖&#x27;</span> &#125;,</span><br><span class="line">    <span class="attr">messages</span>: [&#123; <span class="attr">role</span>: <span class="string">&#x27;assistant&#x27;</span>, <span class="attr">content</span>: text &#125;]</span><br><span class="line">  &#125;)</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure>
+
+<p><strong>2. 音频播放</strong></p>
+<p>API 返回的是 base64 编码的音频数据，需要用 <code>atob()</code> 解码后转为 <code>Blob</code>，再用 <code>URL.createObjectURL()</code> 生成可播放的链接：</p>
+<figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">const</span> binaryStr = <span class="title function_">atob</span>(audioB64);</span><br><span class="line"><span class="keyword">const</span> bytes = <span class="keyword">new</span> <span class="title class_">Uint8Array</span>(binaryStr.<span class="property">length</span>);</span><br><span class="line"><span class="keyword">for</span> (<span class="keyword">let</span> i = <span class="number">0</span>; i &lt; binaryStr.<span class="property">length</span>; i++) bytes[i] = binaryStr.<span class="title function_">charCodeAt</span>(i);</span><br><span class="line"><span class="keyword">const</span> blob = <span class="keyword">new</span> <span class="title class_">Blob</span>([bytes], &#123; <span class="attr">type</span>: <span class="string">&#x27;audio/wav&#x27;</span> &#125;);</span><br><span class="line"><span class="keyword">const</span> url = <span class="variable constant_">URL</span>.<span class="title function_">createObjectURL</span>(blob);</span><br><span class="line"><span class="comment">// 用 &lt;audio&gt; 标签播放</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>3. 语音克隆的文件上传</strong></p>
+<p>语音克隆需要上传参考音频。在浏览器中用 <code>FileReader.readAsDataURL()</code> 读取文件，得到 Data URL 后直接传给 API 的 <code>audio.voice</code> 参数，不需要任何后端中转。</p>
+<h3 id="CORS-问题"><a href="#CORS-问题" class="headerlink" title="CORS 问题"></a>CORS 问题</h3><p>这是唯一让我担心的地方——如果 MiMo API 不允许跨域请求，Web 版就行不通。好在实测下来是支持的，这大概是 OpenAI 兼容 API 的通用好处。</p>
+<p>如果不支持，我的备用方案是在前面加一层 Cloudflare Worker 做反向代理，但最终没用上。</p>
+<h2 id="部署到-GitHub-Pages"><a href="#部署到-GitHub-Pages" class="headerlink" title="部署到 GitHub Pages"></a>部署到 GitHub Pages</h2><p>Web 版做好后，我配置了 GitHub Actions 自动部署：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># .github/workflows/deploy-pages.yml</span></span><br><span class="line"><span class="attr">on:</span></span><br><span class="line">  <span class="attr">push:</span></span><br><span class="line">    <span class="attr">branches:</span> [<span class="string">&quot;main&quot;</span>]</span><br><span class="line">    <span class="attr">paths:</span> [<span class="string">&quot;web/**&quot;</span>]</span><br><span class="line"></span><br><span class="line"><span class="attr">jobs:</span></span><br><span class="line">  <span class="attr">deploy:</span></span><br><span class="line">    <span class="attr">steps:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">uses:</span> <span class="string">actions/checkout@v4</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">uses:</span> <span class="string">actions/configure-pages@v5</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">uses:</span> <span class="string">actions/upload-pages-artifact@v3</span></span><br><span class="line">        <span class="attr">with:</span> &#123; <span class="attr">path:</span> <span class="string">&quot;web&quot;</span> &#125;</span><br><span class="line">      <span class="bullet">-</span> <span class="attr">uses:</span> <span class="string">actions/deploy-pages@v4</span></span><br></pre></td></tr></table></figure>
+
+<p>每次推送 <code>main</code> 分支，GitHub Actions 自动把 <code>web/</code> 目录发布到 GitHub Pages。你可以直接访问：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">https://07432801.github.io/mimo-tts/</span><br></pre></td></tr></table></figure>
+
+<p>整个流程的部署时间不到一分钟。</p>
+<h3 id="桌面版和Web版的权衡"><a href="#桌面版和Web版的权衡" class="headerlink" title="桌面版和Web版的权衡"></a>桌面版和Web版的权衡</h3><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>桌面版</th>
+<th>Web 版</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>安装门槛</td>
+<td>需要 Python 环境</td>
+<td>打开浏览器就行</td>
+</tr>
+<tr>
+<td>离线使用</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>音频格式转换（ffmpeg）</td>
+<td>✅ 自动转换</td>
+<td>❌ 浏览器限制</td>
+</tr>
+<tr>
+<td>部署成本</td>
+<td>需自行打包</td>
+<td>GitHub Pages 免费</td>
+</tr>
+</tbody></table>
+<p>Web 版牺牲了离线使用和高级音频处理能力，但换来了<strong>零安装的便利性</strong>。对于大多数用户来说，这是更合适的选择。</p>
+<h2 id="项目开源"><a href="#项目开源" class="headerlink" title="项目开源"></a>项目开源</h2><p>代码放在 GitHub 上，MIT 协议，欢迎随意使用和修改。</p>
+<ul>
+<li>GitHub 仓库：<a target="_blank" rel="noopener" href="https://github.com/07432801/mimo-tts">07432801&#x2F;mimo-tts</a></li>
+<li>Web 版体验：<a href="https://07432801.github.io/mimo-tts/">https://07432801.github.io/mimo-tts/</a></li>
+</ul>
+<p>使用前需要先在 <a target="_blank" rel="noopener" href="https://platform.xiaomimimo.com/">platform.xiaomimimo.com</a> 注册并获取 API Key。</p>
+<h2 id="一些感想"><a href="#一些感想" class="headerlink" title="一些感想"></a>一些感想</h2><p>这个项目让我重新思考了一个问题：<strong>工具应该以什么形式交付给用户？</strong></p>
+<p>作为一个开发者，我天然倾向于让用户装 Python、跑命令行——这对我而言是最自然的方式。但对于非技术用户来说，<code>pip install</code> 本身就是一道门槛。</p>
+<p>把桌面应用搬上 Web 只花了两个晚上，但带来的便利性是质的提升。朋友收到链接后，打开浏览器、填入 API Key、直接开用，全程不到一分钟。</p>
+<p>有时候，少即是多。</p>
+<hr>
+<p>如果你也对 TTS 感兴趣，欢迎体验或贡献代码。有任何问题可以在 GitHub 上提 Issue。</p>
+
+  </div>
+
+  <!-- Post Footer -->
+  <footer class="post-full-footer">
+    <!-- Share -->
+    <div class="post-share">
+      <span class="share-label">分享到：</span>
+      <!-- QQ -->
+      <a href="javascript:void(0)"
+         class="share-link share-qq"
+         onclick="window.open('https://connect.qq.com/widget/shareqq/index.html?url='+encodeURIComponent('https://07432801.github.io/2026/07/21/mimo-tts-blog/')+'&title='+encodeURIComponent('我写了一个语音合成工具，从桌面搬到浏览器只用了两小时')+'&source='+encodeURIComponent('黄昏记忆'),'qqshare','width=600,height=500')">
+        QQ
+      </a>
+      <!-- WeChat (QR code popup) -->
+      <button class="share-link share-wechat" id="wechat-share-btn" data-share-url="https://07432801.github.io/2026/07/21/mimo-tts-blog/">
+        微信
+      </button>
+      <!-- B站 -->
+      
+      <a href="https://space.bilibili.com/" target="_blank" rel="noopener" class="share-link share-bilibili">
+        B站
+      </a>
+      
+      <!-- 小红书 -->
+      
+      <a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener" class="share-link share-xiaohongshu">
+        小红书
+      </a>
+      
+      <!-- Copy Link -->
+      <button class="share-link share-copy" id="copy-link-btn" data-share-url="https://07432801.github.io/2026/07/21/mimo-tts-blog/">
+        复制链接
+      </button>
+    </div>
+
+    <!-- WeChat QR Code Popup -->
+    <div id="wechat-qr-popup" class="wechat-qr-popup">
+      <div class="wechat-qr-card">
+        <p class="wechat-qr-title">微信扫一扫 分享文章</p>
+        <img id="wechat-qr-img" src="" alt="微信分享二维码" class="wechat-qr-image">
+        <button id="wechat-qr-close" class="wechat-qr-close">关闭</button>
+      </div>
+    </div>
+  </footer>
+</article>
+
+<!-- Comments placeholder -->
+
+
+        </div>
+        <aside id="sidebar" class="sidebar">
+  <!-- About Widget -->
+  <div class="sidebar-widget widget-about">
+    <div class="widget-inner glass-card">
+      <h3 class="widget-title">
+        <span class="widget-icon">✧</span> 关于
+      </h3>
+      <div class="widget-content">
+        <p class="about-text">
+          黄昏之时，谁そ彼。以新海诚《你的名字》为灵感的个人博客。写代码、看动漫、记录生活中的每一次相遇与离别。
+        </p>
+        <p class="about-author">
+          — 泷
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Posts Widget -->
+  <div class="sidebar-widget widget-recent">
+    <div class="widget-inner glass-card">
+      <h3 class="widget-title">
+        <span class="widget-icon">☄</span> 最近文章
+      </h3>
+      <div class="widget-content">
+        <ul class="recent-posts-list">
+          
+          <li class="recent-post-item">
+            <span class="rp-bullet">✦</span>
+            <a href="/2026/07/21/mimo-tts-blog/" class="recent-post-link">
+              我写了一个语音合成工具，从桌面搬到浏览器只用了两小时
+            </a>
+            <time class="recent-post-date">07-21</time>
+          </li>
+          
+          <li class="recent-post-item">
+            <span class="rp-bullet">✦</span>
+            <a href="/2026/07/02/hermes%E7%9A%84%E9%83%A8%E7%BD%B2/" class="recent-post-link">
+              hermes的部署
+            </a>
+            <time class="recent-post-date">07-02</time>
+          </li>
+          
+          <li class="recent-post-item">
+            <span class="rp-bullet">✦</span>
+            <a href="/2026/07/01/%E7%94%9F%E6%B4%BB%E5%B0%8F%E5%90%90%E6%A7%BD/" class="recent-post-link">
+              生活小吐槽
+            </a>
+            <time class="recent-post-date">07-01</time>
+          </li>
+          
+          <li class="recent-post-item">
+            <span class="rp-bullet">✦</span>
+            <a href="/2026/06/29/hello-world/" class="recent-post-link">
+              黄昏之时，谁そ彼
+            </a>
+            <time class="recent-post-date">06-29</time>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archives Widget -->
+  <div class="sidebar-widget widget-archives">
+    <div class="widget-inner glass-card">
+      <h3 class="widget-title">
+        <span class="widget-icon">◈</span> 归档
+      </h3>
+      <div class="widget-content">
+        <ul class="archive-widget-list">
+          
+          <li class="archive-widget-item">
+            <a href="/archives/2026/07" class="archive-widget-link">
+              2026/07
+            </a>
+          </li>
+          
+          <li class="archive-widget-item">
+            <a href="/archives/2026/06" class="archive-widget-link">
+              2026/06
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tags Widget -->
+  
+  <div class="sidebar-widget widget-tags">
+    <div class="widget-inner glass-card">
+      <h3 class="widget-title">
+        <span class="widget-icon">#</span> 标签
+      </h3>
+      <div class="widget-content">
+        <div class="tag-cloud">
+          
+          <a href="/tags/%E4%BD%A0%E7%9A%84%E5%90%8D%E5%AD%97/" class="tag-pill">你的名字</a>
+          
+          <a href="/tags/%E6%96%B0%E6%B5%B7%E8%AF%9A/" class="tag-pill">新海诚</a>
+          
+          <a href="/tags/%E4%BA%8C%E6%AC%A1%E5%85%83/" class="tag-pill">二次元</a>
+          
+          <a href="/tags/%E9%BB%84%E6%98%8F/" class="tag-pill">黄昏</a>
+          
+          <a href="/tags/%E5%8A%A8%E6%BC%AB/" class="tag-pill">动漫</a>
+          
+          <a href="/tags/TTS/" class="tag-pill">TTS</a>
+          
+          <a href="/tags/Python/" class="tag-pill">Python</a>
+          
+          <a href="/tags/GitHub-Pages/" class="tag-pill">GitHub Pages</a>
+          
+          <a href="/tags/Open-Source/" class="tag-pill">Open Source</a>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</aside>
+
+      </div>
+    </main>
+
+    <footer id="footer" class="site-footer">
+  <div class="footer-inner">
+    <!-- Social Links -->
+    
+    <div class="footer-social">
+      
+        <a href="https://github.com/" target="_blank" rel="noopener" class="social-link" title="GitHub">
+          GitHub
+        </a>
+      
+        <a href="https://space.bilibili.com/" target="_blank" rel="noopener" class="social-link" title="B站">
+          B站
+        </a>
+      
+        <a href="https://weibo.com/" target="_blank" rel="noopener" class="social-link" title="微博">
+          微博
+        </a>
+      
+        <a href="https://www.xiaohongshu.com/" target="_blank" rel="noopener" class="social-link" title="小红书">
+          小红书
+        </a>
+      
+    </div>
+    
+
+    <!-- Copyright -->
+    <div class="footer-copyright">
+      <p>&copy; 2026 泷 —
+        <span class="musubi-heart">结</span>
+      </p>
+      <p class="footer-powered">
+        由 <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> 驱动
+        & 主题灵感来自 <span class="kimi-na">《你的名字。》</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Decorative Comet Trail -->
+  <div class="footer-comet-trail">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" class="comet-svg">
+      <path d="M-100,30 C200,10 400,50 600,30 C800,10 1000,50 1200,30 C1300,20 1400,25 1540,30"
+            fill="none" stroke="url(#cometGradient)" stroke-width="2" opacity="0.3"/>
+      <defs>
+        <linearGradient id="cometGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#f0a500;stop-opacity:0"/>
+          <stop offset="30%" style="stop-color:#f0a500;stop-opacity:0.6"/>
+          <stop offset="70%" style="stop-color:#e8751a;stop-opacity:0.3"/>
+          <stop offset="100%" style="stop-color:#f0a500;stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+</footer>
+
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav id="mobile-nav" class="mobile-nav">
+    
+      <a href="/" class="mobile-nav-link">
+        首页
+      </a>
+    
+      <a href="/archives" class="mobile-nav-link">
+        归档
+      </a>
+    
+      <a href="/about" class="mobile-nav-link">
+        关于
+      </a>
+    
+  </nav>
+
+  <script src="/js/main.js"></script>
+
+  <!-- Floating Music Button — toggle for NetEase embed -->
+  <div id="music-player" class="music-player">
+    <button id="music-toggle" class="music-toggle" aria-label="Toggle Music">
+      <span class="music-toggle-icon">♪</span>
+    </button>
+    <!-- NetEase Cloud Music embed player (uses your login session) -->
+    <div id="netease-embed" class="netease-embed">
+      <div class="netease-embed-inner">
+        <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+          src="//music.163.com/outchain/player?type=2&id=426881503&auto=0&height=90">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

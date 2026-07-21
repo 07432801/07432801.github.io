@@ -887,87 +887,33 @@
   }
 
   // ============================================================
-  //  MUSIC PLAYER — RADWIMPS スパークル
+    //  MUSIC PLAYER — NetEase Cloud Music embed toggle
   // ============================================================
-  const audio    = document.getElementById('bgm-audio');
-  const toggleBtn = document.getElementById('music-toggle');
-  const playBtn  = document.getElementById('music-play-btn');
-  const progress = document.getElementById('music-progress');
-  const volume   = document.getElementById('music-volume');
-  const curTime  = document.getElementById('music-current');
-  const durTime  = document.getElementById('music-duration');
+  var musicToggle = document.getElementById('music-toggle');
+  var neteaseEmbed = document.getElementById('netease-embed');
 
-  if (audio && toggleBtn && playBtn) {
-    let isPlaying = false;
-    let userInteracted = false;
+  if (musicToggle && neteaseEmbed) {
+    musicToggle.addEventListener('click', function() {
+      var isActive = neteaseEmbed.classList.toggle('active');
+      musicToggle.classList.toggle('active', isActive);
 
-    function formatTime(s) {
-      if (!s || isNaN(s)) return '0:00';
-      const m = Math.floor(s / 60);
-      const sec = Math.floor(s % 60);
-      return m + ':' + String(sec).padStart(2, '0');
-    }
-
-    function updateUI() {
-      toggleBtn.classList.toggle('playing', isPlaying);
-      playBtn.textContent = isPlaying ? '⏸' : '▶';
-      if (progress && audio.duration) {
-        progress.value = (audio.currentTime / audio.duration) * 100;
-      }
-      if (curTime) curTime.textContent = formatTime(audio.currentTime);
-      if (durTime) durTime.textContent = formatTime(audio.duration);
-    }
-
-    function togglePlay() {
-      userInteracted = true;
-      if (isPlaying) {
-        audio.pause();
-      } else {
-        audio.play().catch(function(e) {
-          console.log('⚠️ Audio blocked:', e.message);
-        });
-      }
-      isPlaying = !isPlaying;
-      updateUI();
-    }
-
-    toggleBtn.addEventListener('click', togglePlay);
-    playBtn.addEventListener('click', function(e) { e.stopPropagation(); togglePlay(); });
-
-    if (progress) {
-      progress.addEventListener('input', function() {
-        if (audio.duration) {
-          audio.currentTime = (this.value / 100) * audio.duration;
+      // Switch iframe to autoplay on first open
+      if (isActive) {
+        var iframe = neteaseEmbed.querySelector('iframe');
+        if (iframe && iframe.src.indexOf('auto=1') === -1) {
+          iframe.src = iframe.src.replace('auto=0', 'auto=1');
         }
-      });
-    }
-
-    if (volume) {
-      volume.addEventListener('input', function() {
-        audio.volume = this.value / 100;
-        var volBtn = document.getElementById('music-vol-btn');
-        if (volBtn) {
-          volBtn.textContent = this.value == 0 ? '🔇' : this.value < 50 ? '🔉' : '🔊';
-        }
-      });
-    }
-
-    audio.addEventListener('loadedmetadata', updateUI);
-    audio.addEventListener('timeupdate', updateUI);
-    audio.addEventListener('ended', function() { isPlaying = false; updateUI(); });
-
-    // First click to load audio (bypass autoplay restriction)
-    document.addEventListener('click', function firstClick() {
-      if (!userInteracted && audio) audio.load();
-      document.removeEventListener('click', firstClick);
-    }, { once: true });
+      }
+    });
 
     // Keyboard: press M to toggle
     document.addEventListener('keydown', function(e) {
       if (e.key === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         var tag = e.target.tagName;
-        if (tag !== 'INPUT' && tag !== 'TEXTAREA') togglePlay();
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA') musicToggle.click();
       }
     });
+
+    console.log('🎵 Music ready — スパークル / RADWIMPS (NetEase embed)');
   }
 })();

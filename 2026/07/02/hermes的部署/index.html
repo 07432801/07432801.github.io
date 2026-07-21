@@ -105,7 +105,7 @@
     <main id="main-content">
       <div class="content-inner">
         <div class="content-primary">
-          <article id="post-cmr8kvtud0001vkihe9k519oz" class="post-full" itemscope itemtype="https://schema.org/BlogPosting">
+          <article id="post-cmrugp8bh000204tk7r1d8x98" class="post-full" itemscope itemtype="https://schema.org/BlogPosting">
   <!-- Post Header -->
   <header class="post-full-header">
     <h1 class="post-full-title" itemprop="name headline">
@@ -222,6 +222,14 @@
           
           <li class="recent-post-item">
             <span class="rp-bullet">✦</span>
+            <a href="/2026/07/21/mimo-tts-blog/" class="recent-post-link">
+              我写了一个语音合成工具，从桌面搬到浏览器只用了两小时
+            </a>
+            <time class="recent-post-date">07-21</time>
+          </li>
+          
+          <li class="recent-post-item">
+            <span class="rp-bullet">✦</span>
             <a href="/2026/07/02/hermes%E7%9A%84%E9%83%A8%E7%BD%B2/" class="recent-post-link">
               hermes的部署
             </a>
@@ -294,6 +302,14 @@
           <a href="/tags/%E9%BB%84%E6%98%8F/" class="tag-pill">黄昏</a>
           
           <a href="/tags/%E5%8A%A8%E6%BC%AB/" class="tag-pill">动漫</a>
+          
+          <a href="/tags/TTS/" class="tag-pill">TTS</a>
+          
+          <a href="/tags/Python/" class="tag-pill">Python</a>
+          
+          <a href="/tags/GitHub-Pages/" class="tag-pill">GitHub Pages</a>
+          
+          <a href="/tags/Open-Source/" class="tag-pill">Open Source</a>
           
         </div>
       </div>
@@ -380,30 +396,17 @@
 
   <script src="/js/main.js"></script>
 
-  <!-- Floating Music Player — RADWIMPS スパークル -->
+  <!-- Floating Music Button — toggle for NetEase embed -->
   <div id="music-player" class="music-player">
-    <audio id="bgm-audio" loop preload="metadata">
-      <source src="/music/sparkle.mp3" type="audio/mpeg">
-    </audio>
     <button id="music-toggle" class="music-toggle" aria-label="Toggle Music">
       <span class="music-toggle-icon">♪</span>
     </button>
-    <div class="music-panel">
-      <div class="music-info">
-        <span class="music-track">スパークル</span>
-        <span class="music-artist">RADWIMPS</span>
-      </div>
-      <div class="music-controls">
-        <button id="music-play-btn" class="music-btn" aria-label="Play/Pause">▶</button>
-        <div class="music-progress-wrap">
-          <input type="range" id="music-progress" class="music-progress" min="0" max="100" value="0">
-          <div class="music-time">
-            <span id="music-current">0:00</span>
-            <span id="music-duration">0:00</span>
-          </div>
-        </div>
-        <button id="music-vol-btn" class="music-btn" aria-label="Volume">🔊</button>
-        <input type="range" id="music-volume" class="music-volume" min="0" max="100" value="30">
+    <!-- NetEase Cloud Music embed player (uses your login session) -->
+    <div id="netease-embed" class="netease-embed">
+      <div class="netease-embed-inner">
+        <iframe frameborder="no" border="0" marginwidth="0" marginheight="0"
+          src="//music.163.com/outchain/player?type=2&id=426881503&auto=0&height=90">
+        </iframe>
       </div>
     </div>
   </div>
