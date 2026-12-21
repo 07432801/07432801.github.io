@@ -647,9 +647,9 @@
   // ============================================================
   //  DAY/NIGHT THEME — Beijing time (UTC+8) auto-switching
   // ============================================================
-  const SCENE_DAY   = '/images/scene-day.jpg';
-  const SCENE_DUSK  = '/images/scene-bg.jpg';
-  const SCENE_NIGHT = '/images/scene-bg-alt.jpg';
+  const SCENE_DAY   = '/images/daylight-sky.jpg';
+  const SCENE_DUSK  = '/images/twilight-sky.jpg';
+  const SCENE_NIGHT = '/images/night-sky.jpg';
 
   const themes = [
     // [startHour, label, sceneImg, gradient stops...]
@@ -742,8 +742,9 @@
     document.body.style.background = buildGradientCSS(theme);
 
     // Crossfade scene image via dual-layer
-    const active   = document.getElementById('scene-bg');
-    const inactive = document.getElementById('scene-bg-fade');
+    const layers = Array.from(document.querySelectorAll('.scene-bg'));
+    const active = layers.find(layer => layer.classList.contains('active'));
+    const inactive = layers.find(layer => layer !== active);
     if (!active || !inactive) return;
 
     // Set the new image on the inactive layer and crossfade
