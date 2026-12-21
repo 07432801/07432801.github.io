@@ -647,9 +647,9 @@
   // ============================================================
   //  DAY/NIGHT THEME — Beijing time (UTC+8) auto-switching
   // ============================================================
-  const SCENE_DAY   = '/images/daylight-sky.jpg';
-  const SCENE_DUSK  = '/images/twilight-sky.jpg';
-  const SCENE_NIGHT = '/images/night-sky.jpg';
+  const SCENE_DAY   = '/images/blue-hour-sky.jpg';
+  const SCENE_DUSK  = '/images/dusk-sky.jpg';
+  const SCENE_NIGHT = '/images/night-atmosphere.jpg';
 
   const themes = [
     // [startHour, label, sceneImg, gradient stops...]
